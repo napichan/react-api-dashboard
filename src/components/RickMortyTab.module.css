@@ -1,0 +1,222 @@
+/* src/components/RickMortyTab.module.css */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.searchRow {
+  display: flex;
+  gap: 8px;
+}
+
+.searchBtn {
+  padding: 10px 18px;
+  background: #e8ff47;
+  color: #0f0f0f;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: 'DM Sans', sans-serif;
+  transition: opacity 0.15s;
+}
+
+.searchBtn:hover { opacity: 0.85; }
+
+.filterGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filterLabel {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: #555;
+  white-space: nowrap;
+}
+
+.filterRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filterBtn {
+  padding: 3px 12px;
+  border-radius: 20px;
+  border: 1px solid #2a2a2a;
+  background: transparent;
+  color: #888;
+  font-size: 12px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  text-transform: capitalize;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.filterBtn:hover { border-color: #444; color: #f0f0f0; }
+
+.filterActive {
+  border-color: #e8ff47;
+  color: #e8ff47;
+  background: #e8ff4722;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.info {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: #555;
+  margin-bottom: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  display: flex;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.card:hover {
+  border-color: #3a3a3a;
+  transform: translateY(-2px);
+}
+
+.cardImg {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.cardBody {
+  padding: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.cardName {
+  font-weight: 600;
+  font-size: 15px;
+  color: #f0f0f0;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cardMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.statusText {
+  font-size: 12px;
+  color: #888;
+  text-transform: capitalize;
+}
+
+.cardLoc { margin-bottom: 4px; }
+
+.locLabel {
+  display: block;
+  font-size: 10px;
+  font-family: 'Space Mono', monospace;
+  color: #444;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.locName {
+  font-size: 12px;
+  color: #aaa;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cardEpisode {
+  font-size: 11px;
+  color: #555;
+  font-family: 'Space Mono', monospace;
+  margin-top: 4px;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.pageBtn {
+  padding: 6px 16px;
+  background: transparent;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  color: #888;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.pageBtn:hover:not(:disabled) { border-color: #e8ff47; color: #e8ff47; }
+.pageBtn:disabled { opacity: 0.3; cursor: default; }
+
+.pageInfo {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: #555;
+}
+
+.empty {
+  text-align: center;
+  color: #555;
+  padding: 3rem;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .grid { grid-template-columns: 1fr; }
+  .cardImg { width: 80px; height: 80px; }
+}

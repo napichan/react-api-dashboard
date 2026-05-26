@@ -1,0 +1,246 @@
+/* src/components/PokemonTab.module.css */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.filterRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filterBtn {
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid #2a2a2a;
+  background: transparent;
+  color: #888;
+  font-size: 12px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  text-transform: capitalize;
+  transition: all 0.15s;
+}
+
+.filterBtn:hover { border-color: #444; color: #f0f0f0; }
+
+.filterActive {
+  background: #e8ff4722;
+  border-color: #e8ff47;
+  color: #e8ff47;
+}
+
+.info {
+  font-size: 12px;
+  color: #555;
+  font-family: 'Space Mono', monospace;
+  margin-bottom: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 16px 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s, background 0.2s;
+  position: relative;
+}
+
+.card:hover {
+  border-color: #e8ff47;
+  background: #1f1f1f;
+  transform: translateY(-2px);
+}
+
+.cardId {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: #444;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+
+.cardImg {
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+}
+
+.cardName {
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: capitalize;
+  color: #f0f0f0;
+  margin-top: 8px;
+}
+
+/* Detail */
+.detail { animation: fadeIn 0.2s ease; }
+
+.backBtn {
+  background: none;
+  border: 1px solid #2a2a2a;
+  color: #888;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  margin-bottom: 16px;
+  transition: all 0.15s;
+}
+.backBtn:hover { border-color: #e8ff47; color: #e8ff47; }
+
+.detailCard {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.detailLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 140px;
+}
+
+.detailImg { width: 140px; height: 140px; object-fit: contain; }
+
+.detailTypes { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+
+.typeBadge {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  text-transform: capitalize;
+}
+
+.detailRight { flex: 1; min-width: 220px; }
+
+.detailName {
+  font-size: 24px;
+  font-weight: 600;
+  text-transform: capitalize;
+  margin-bottom: 8px;
+}
+
+.detailNum { font-size: 14px; color: #555; font-family: 'Space Mono', monospace; }
+
+.detailMeta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 20px;
+}
+
+.statsTitle {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: #555;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.statRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.statLabel {
+  font-size: 12px;
+  color: #888;
+  text-transform: capitalize;
+  width: 100px;
+  flex-shrink: 0;
+}
+
+.statTrack {
+  flex: 1;
+  height: 5px;
+  background: #2a2a2a;
+  border-radius: 3px;
+}
+
+.statFill {
+  height: 5px;
+  border-radius: 3px;
+  background: #e8ff47;
+  transition: width 0.5s ease;
+}
+
+.statVal {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: #555;
+  width: 28px;
+  text-align: right;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.pageBtn {
+  padding: 6px 16px;
+  background: transparent;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  color: #888;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.pageBtn:hover:not(:disabled) { border-color: #e8ff47; color: #e8ff47; }
+.pageBtn:disabled { opacity: 0.3; cursor: default; }
+
+.pageInfo {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: #555;
+}
+
+.empty {
+  text-align: center;
+  color: #555;
+  padding: 3rem;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+  .detailCard { flex-direction: column; }
+  .detailMeta { gap: 8px; }
+}
